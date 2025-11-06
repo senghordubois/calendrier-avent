@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier de l'Avent</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(180deg, #fafafa, #f0f0f0);
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      max-width: 450px;
+      margin: 0 auto;
+      transition: 0.3s ease;
+    }
+    .locked {
+      opacity: 0.5;
+      filter: grayscale(0.8);
+    }
+    h1 {
+      color: #b22222;
+      font-size: 24px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="content">
+    <h1>🎁 Calendrier de l'Avent</h1>
+    <p id="message">Chargement…</p>
+  </div>
+
+  <script>
+    // Récupère le numéro du jour depuis l'URL (ex: ?day=5)
+    const params = new URLSearchParams(window.location.search);
+    const unlockDay = parseInt(params.get("day")) || 1;
+
+    const today = new Date();
+    const currentDay = today.getDate(); // jour actuel
+    const month = today.getMonth() + 1; // +1 car janvier = 0
+
+    const msg = document.getElementById("message");
+    const card = document.getElementById("content");
+
+    // Fonction pour créer le message du jour
+    function getMessage(day) {
+      const surprises = {
+        1: "Commence bien ton mois avec un chocolat chaud ☕",
+        2: "Un sourire illumine plus qu’une guirlande ✨",
+        3: "Aujourd’hui, prends 5 minutes rien que pour toi 🌿",
+        4: "Petit défi : fais un compliment à quelqu’un 💬",
+        5: "🎶 Mets ta chanson préférée et chante à fond !",
+        6: "C’est la Saint-Nicolas ! 🧦 N’oublie pas les sabots !",
+        7: "Un chocolat supplémentaire ? Tu le mérites 🍫",
+        8: "Prends le temps d’admirer les lumières de Noël 🎄",
+        9: "Fais une bonne action aujourd’hui ❤️",
+        10: "C’est le moment de regarder ton film préféré 🎬",
+        11: "Prépare un thé et pense à un beau souvenir ☕",
+        12: "Demande un câlin à quelqu’un que tu aimes 🫶",
+        13: "Décore ton espace de travail 🎨",
+        14: "Chante un chant de Noël, même faux 😄",
+        15: "Achète-toi une petite douceur 🍪",
+        16: "Ecris une carte à quelqu’un que tu apprécies 💌",
+        17: "Fais une promenade au grand air ❄️",
+        18: "Regarde les étoiles ce soir 🌟",
+        19: "Offre un sourire, c’est contagieux 😁",
+        20: "Plus que 4 jours avant Noël ! 🎅",
+        21: "Prends un moment pour te féliciter 👏",
+        22: "Prépare un bon chocolat chaud maison ☕🍫",
+        23: "Dernière ligne droite ! Respire et profite 🎁",
+        24: "Joyeux réveillon de Noël ! 🌟🎄"
+      };
+      return surprises[day] || "Bonne journée festive 🎅";
+    }
+
+    // Si c’est bien décembre et qu’on est au bon jour ou après
+    if (month === 12 && currentDay >= unlockDay) {
+      msg.textContent = getMessage(unlockDay);
+    } else {
+      msg.innerHTML = `🔒 Disponible le <strong>${unlockDay} décembre</strong><br><small>Reviens plus tard !</small>`;
+      card.classList.add("locked");
+    }
+  </script>
+</body>
+</html>
